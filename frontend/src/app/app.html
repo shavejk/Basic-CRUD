@@ -1,0 +1,194 @@
+<div class="container mt-5">
+  <h1 class="text-center">Student List</h1>
+  <div class="d-flex justify-content-end mb-1">
+    <button
+      class="btn btn-success"
+      data-bs-toggle="modal"
+      data-bs-target="#myModal"
+    >
+      Add Student
+    </button>
+  </div>
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Sr No.</th>
+        <th>Student's Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Class</th>
+        <th>Address</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students; let i = index;">
+        <td>{{i+1}}</td>
+        <td>{{student.name}}</td>
+        <td>{{student.age}}</td>
+        <td>{{student.email}}</td>
+        <td>{{student.studentClass}}</td>
+        <td>{{student.address}}</td>
+        <td>{{student.phone}}</td>
+
+        <td class="d-flex justify-content-end">
+          <button
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#myModal"
+            (click)="editStudent(student)"
+          >
+            Edit
+          </button>
+          <button (click)="deleteStudent(student)" class="btn btn-danger ms-2">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- The Modal -->
+<div class="modal" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Add/Edit Student</h4>
+        <button
+          (click)="this.studentForm.reset()"
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+          <div class="row">
+            <!-- Section 1: Personal Details -->
+            <div class="col-md-6 border-end">
+              <!-- <h5 class="mb-3">Personal Details</h5> -->
+              <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  formControlName="name"
+                  placeholder="Enter student's name"
+                />
+                <div
+                  *ngIf="studentForm.get('name')?.invalid && studentForm.get('name')?.touched"
+                  class="text-danger small"
+                >
+                  Name is required.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="age" class="form-label">Age</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="age"
+                  formControlName="age"
+                  placeholder="Enter student's age"
+                />
+                <div
+                  *ngIf="studentForm.get('age')?.invalid && studentForm.get('age')?.touched"
+                  class="text-danger small"
+                >
+                  Valid age is required.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  formControlName="email"
+                  placeholder="Enter student's email"
+                />
+                <div
+                  *ngIf="studentForm.get('email')?.invalid && studentForm.get('email')?.touched"
+                  class="text-danger small"
+                >
+                  Valid email is required.
+                </div>
+              </div>
+            </div>
+            <!-- Section 2: Academic & Contact Details -->
+            <div class="col-md-6">
+              <!-- <h5 class="mb-3">Academic & Contact Details</h5> -->
+              <div class="mb-3">
+                <label for="studentClass" class="form-label">Class</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="studentClass"
+                  formControlName="studentClass"
+                  placeholder="Enter student's class"
+                />
+                <div
+                  *ngIf="studentForm.get('studentClass')?.invalid && studentForm.get('studentClass')?.touched"
+                  class="text-danger small"
+                >
+                  Class is required.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="address" class="form-label">Address</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="address"
+                  formControlName="address"
+                  placeholder="Enter student's address"
+                />
+                <div
+                  *ngIf="studentForm.get('address')?.invalid && studentForm.get('address')?.touched"
+                  class="text-danger small"
+                >
+                  Address is required.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="phone" class="form-label">Phone</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="phone"
+                  formControlName="phone"
+                  placeholder="Enter student's phone number"
+                />
+                <div
+                  *ngIf="studentForm.get('phone')?.invalid && studentForm.get('phone')?.touched"
+                  class="text-danger small"
+                >
+                  Valid 10-digit phone is required.
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Submit</button>
+        </form>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-danger"
+          data-bs-dismiss="modal"
+          (click)="this.studentForm.reset()"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
